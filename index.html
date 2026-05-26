@@ -1,0 +1,319 @@
+```html
+<!DOCTYPE html>
+<html lang="id" class="h-full bg-slate-50 text-slate-800">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA_TASK // Manajemen Tugas Elegan Light</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts - Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: {
+                            base: '#f8fafc', // Soft light background
+                            card: '#ffffff', // Pure white
+                            light: '#f1f5f9', // Very light gray-slate
+                            border: '#e2e8f0' // Subtle borders
+                        },
+                        accent: {
+                            emerald: '#059669', // Emerald Green contrast
+                            emeraldHover: '#047857',
+                            emeraldLight: 'rgba(5, 150, 105, 0.08)',
+                            amber: '#d97706', // Strong Gold for readability
+                            amberLight: 'rgba(217, 119, 6, 0.08)',
+                            rose: '#e11d48'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f8fafc;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(5, 150, 105, 0.03) 0%, transparent 45%),
+                radial-gradient(circle at 90% 80%, rgba(217, 119, 6, 0.03) 0%, transparent 45%);
+            background-attachment: fixed;
+        }
+
+        /* Glassmorphism Light Card Utility */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #059669;
+        }
+    </style>
+</head>
+<body class="h-full overflow-x-hidden select-none flex flex-col justify-between">
+
+    <div class="relative min-h-screen w-full flex flex-col justify-between z-10">
+
+        <!-- ==================== SCREEN 1: ELEGAN LOGIN PAGE (LIGHT) ==================== -->
+        <div id="login-screen" class="flex-1 flex flex-col justify-center items-center px-4 py-16 transition-all duration-700">
+            <!-- Header Brand -->
+            <div class="text-center mb-8">
+                <div class="inline-flex items-center space-x-2 text-accent-emerald bg-accent-emeraldLight px-4 py-1.5 rounded-full mb-3 border border-emerald-200 shadow-sm">
+                    <i class="fa-solid fa-leaf text-sm"></i>
+                    <span class="text-xs font-semibold tracking-wider uppercase">Elegansi & Produktivitas</span>
+                </div>
+                <h1 class="font-serif text-4xl md:text-5xl font-semibold text-slate-900 tracking-wide mb-2">Aura Task</h1>
+                <p class="text-xs text-slate-500 tracking-wider">Kelola pekerjaan harian dengan ketenangan visual</p>
+            </div>
+
+            <!-- Premium Glassmorphic Light Login Box -->
+            <div class="w-full max-w-md glass-card p-8 md:p-10 rounded-2xl shadow-xl relative overflow-hidden">
+                <!-- Border Top Glow Line -->
+                <div class="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-emerald-500 to-transparent"></div>
+
+                <div class="mb-8">
+                    <h2 class="text-xl font-bold text-slate-900 tracking-wide">Selamat Datang</h2>
+                    <p class="text-xs text-slate-500 mt-1">Gunakan kredensial Anda untuk mengakses lembar kerja pribadi.</p>
+                </div>
+
+                <form id="login-form" class="space-y-6">
+                    <!-- Username Field -->
+                    <div class="space-y-2">
+                        <label for="username" class="block text-xs font-bold text-slate-700 tracking-wider uppercase">Nama Pengguna</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
+                                <i class="fa-regular fa-user"></i>
+                            </span>
+                            <input type="text" id="username" name="username" required
+                                class="w-full bg-slate-50 border border-slate-200 focus:border-accent-emerald px-11 py-3 text-slate-900 font-medium placeholder-slate-400 focus:outline-none transition-all duration-300 text-sm rounded-xl focus:ring-2 focus:ring-emerald-500/10 shadow-inner"
+                                placeholder="Masukkan username Anda">
+                        </div>
+                    </div>
+
+                    <!-- Password Field -->
+                    <div class="space-y-2">
+                        <label for="password" class="block text-xs font-bold text-slate-700 tracking-wider uppercase">Kata Sandi</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
+                                <i class="fa-regular fa-eye-slash"></i>
+                            </span>
+                            <input type="password" id="password" name="password" required
+                                class="w-full bg-slate-50 border border-slate-200 focus:border-accent-emerald px-11 py-3 text-slate-900 font-medium placeholder-slate-400 focus:outline-none transition-all duration-300 text-sm rounded-xl focus:ring-2 focus:ring-emerald-500/10 shadow-inner"
+                                placeholder="Masukkan kata sandi">
+                        </div>
+                    </div>
+
+                    <!-- Warning Message Box (Hidden initially) -->
+                    <div id="login-error" class="hidden text-xs bg-rose-50 border border-rose-200 text-rose-600 p-4 rounded-xl flex items-center space-x-2 animate-bounce">
+                        <i class="fa-solid fa-circle-exclamation text-base shrink-0"></i>
+                        <span>Akses ditolak. Silakan periksa kembali nama pengguna & kata sandi Anda!</span>
+                    </div>
+
+                    <!-- Elegant Action Button -->
+                    <button type="submit" 
+                        class="w-full relative overflow-hidden bg-gradient-to-r from-accent-emerald to-emerald-700 text-white font-bold py-3.5 px-6 rounded-xl tracking-wider text-xs uppercase transition-all duration-300 hover:shadow-lg hover:shadow-emerald-500/10 active:scale-[0.98] focus:outline-none">
+                        <span class="flex items-center justify-center space-x-2">
+                            <span>Masuk ke Dashboard</span>
+                            <i class="fa-solid fa-chevron-right text-xs"></i>
+                        </span>
+                    </button>
+                </form>
+
+                <div class="mt-8 pt-6 border-t border-slate-200 text-center">
+                    <p class="text-[11px] text-slate-500">
+                        Gunakan demo default: <span class="text-accent-emerald font-bold">admin</span> / <span class="text-accent-emerald font-bold">password</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ==================== PREMIUM SECURITY AUTH ANIMATION OVERLAY ==================== -->
+        <div id="boot-screen" class="hidden fixed inset-0 bg-slate-50 z-50 flex flex-col justify-center items-center p-6">
+            <div class="w-full max-w-sm text-center space-y-8">
+                <!-- Circular loading ring (Emerald & Amber Aura) -->
+                <div class="relative flex justify-center items-center">
+                    <div class="w-24 h-24 rounded-full border-4 border-slate-200 border-t-accent-emerald animate-spin"></div>
+                    <div class="absolute text-accent-emerald">
+                        <i class="fa-solid fa-fingerprint text-3xl animate-pulse"></i>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <h3 class="font-bold text-lg text-slate-800">Memvalidasi Akses</h3>
+                    <p id="boot-status" class="text-xs text-slate-500 font-mono tracking-wide">Menganalisis kunci enkripsi...</p>
+                </div>
+
+                <div class="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden border border-slate-300/50">
+                    <div id="boot-progress" class="bg-accent-emerald h-full w-0 transition-all duration-300"></div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ==================== SCREEN 2: MAIN DASHBOARD & SIDEBAR ==================== -->
+        <div id="dashboard-screen" class="hidden flex-1 flex flex-col lg:flex-row min-h-screen">
+            
+            <!-- SIDEBAR -->
+            <aside class="w-full lg:w-80 bg-white border-b lg:border-b-0 lg:border-r border-slate-200 flex flex-col shrink-0 z-20 shadow-sm">
+                <!-- Sidebar Header -->
+                <div class="p-6 border-b border-slate-200 flex justify-between items-center bg-slate-50/50">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-xl bg-accent-emeraldLight flex items-center justify-center border border-accent-emerald/20 shadow-sm">
+                            <i class="fa-solid fa-leaf text-accent-emerald text-lg"></i>
+                        </div>
+                        <div>
+                            <span class="text-[10px] text-slate-400 font-extrabold tracking-widest uppercase">PENGGUNA</span>
+                            <h2 id="agent-display-name" class="font-bold text-sm text-slate-800 truncate max-w-[150px]">PENGGUNA_NAMA</h2>
+                        </div>
+                    </div>
+                    <!-- System indicator light -->
+                    <span class="flex h-2.5 w-2.5 relative">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-emerald opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-accent-emerald"></span>
+                    </span>
+                </div>
+
+                <!-- Sidebar Navigation Menu -->
+                <nav class="flex-1 p-6 space-y-3 overflow-y-auto">
+                    <p class="text-[10px] text-slate-400 font-extrabold tracking-wider uppercase px-2 mb-2">Workspace</p>
+                    
+                    <button id="nav-tasks" class="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-accent-emeraldLight text-accent-emerald font-bold text-sm transition-all duration-200 border border-accent-emerald/20 shadow-sm">
+                        <div class="flex items-center space-x-3">
+                            <i class="fa-solid fa-list-check"></i>
+                            <span>Lembar Tugas</span>
+                        </div>
+                        <span id="badge-total-tasks" class="text-xs bg-accent-emerald text-white px-2.5 py-0.5 rounded-full font-bold">0</span>
+                    </button>
+
+                    <button id="nav-analytics" class="w-full flex items-center justify-between px-4 py-3 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-50 font-bold text-sm transition-all duration-200">
+                        <div class="flex items-center space-x-3">
+                            <i class="fa-solid fa-chart-pie"></i>
+                            <span>Analisis Data</span>
+                        </div>
+                    </button>
+
+                    <button id="nav-terminal" class="w-full flex items-center justify-between px-4 py-3 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-50 font-bold text-sm transition-all duration-200">
+                        <div class="flex items-center space-x-3">
+                            <i class="fa-solid fa-terminal"></i>
+                            <span>Konsol Sandi</span>
+                        </div>
+                    </button>
+                    
+                    <p class="text-[10px] text-slate-400 font-extrabold tracking-wider uppercase px-2 pt-6 mb-2">Metrik Tugas</p>
+                    <div class="bg-slate-50/80 p-4 rounded-xl border border-slate-200 space-y-3 text-xs text-slate-600 shadow-inner">
+                        <div class="flex justify-between items-center">
+                            <span>Selesai:</span>
+                            <span id="stat-completed-side" class="text-accent-emerald font-extrabold">0</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span>Tertunda:</span>
+                            <span id="stat-pending-side" class="text-accent-amber font-extrabold">0</span>
+                        </div>
+                        <div class="pt-2">
+                            <div class="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
+                                <div id="side-progress" class="bg-accent-emerald h-full w-0 transition-all duration-300"></div>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+
+                <!-- Sidebar Footer -->
+                <div class="p-6 border-t border-slate-200 bg-slate-50/50">
+                    <button id="logout-btn" class="w-full flex items-center justify-center space-x-2 py-3 rounded-xl border border-rose-200 hover:border-rose-400 bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold tracking-wider uppercase transition-all duration-200 shadow-sm">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                        <span>Keluar Sesi</span>
+                    </button>
+                </div>
+            </aside>
+
+            <!-- MAIN CONTENT CONTAINER -->
+            <main class="flex-1 flex flex-col overflow-y-auto">
+                
+                <!-- Navbar Desktop / Top Bar -->
+                <header class="bg-white/90 backdrop-blur-md px-6 py-4 border-b border-slate-200 flex justify-between items-center shrink-0 z-10 shadow-sm">
+                    <div class="flex items-center space-x-3">
+                        <h1 class="font-bold text-sm text-slate-800 tracking-wide">Workspace // <span id="view-title" class="text-accent-emerald">Lembar Tugas</span></h1>
+                    </div>
+                    <div class="hidden md:flex items-center space-x-4 text-xs font-mono">
+                        <div class="text-slate-600 bg-slate-50 px-3 py-1.5 border border-slate-200 rounded-lg shadow-inner">
+                            <span>KONEKSI: </span>
+                            <span class="text-accent-emerald font-bold">AMAN & PRIVAT</span>
+                        </div>
+                        <div id="clock" class="text-accent-amber bg-slate-50 px-3 py-1.5 border border-slate-200 rounded-lg font-bold shadow-inner">
+                            00:00:00 AM
+                        </div>
+                    </div>
+                </header>
+
+                <!-- DYNAMIC VIEWPORT AREA -->
+                <div id="viewport-content" class="p-6 flex-1 max-w-5xl w-full mx-auto space-y-6">
+                    
+                    <!-- ==================== VIEW 1: TASKS MANAGER (DEFAULT) ==================== -->
+                    <div id="view-tasks-section" class="space-y-6">
+                        
+                        <!-- Top Banner Alert -->
+                        <div class="relative bg-gradient-to-r from-emerald-50 to-white border border-emerald-100 p-5 rounded-2xl flex justify-between items-center shadow-md">
+                            <div class="space-y-1">
+                                <h3 class="font-bold text-sm text-slate-800">Kelola Rencana & Waktu Anda</h3>
+                                <p class="text-xs text-slate-500">Tambahkan tugas baru dan tetapkan prioritas serta batas waktu penyelesaiannya.</p>
+                            </div>
+                            <i class="fa-solid fa-seedling text-3xl text-accent-emerald/20 hidden sm:block"></i>
+                        </div>
+
+                        <!-- Grid: Add Task & Quick Stats -->
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                            
+                            <!-- Task Input Form Container -->
+                            <div class="lg:col-span-2 bg-white p-6 rounded-2xl border border-slate-200 shadow-lg">
+                                <div class="flex items-center space-x-2 border-b border-slate-100 pb-4 mb-5">
+                                    <i class="fa-solid fa-circle-plus text-accent-emerald"></i>
+                                    <h3 class="font-bold text-xs text-slate-700 uppercase tracking-wider">Buat Tugas Baru</h3>
+                                </div>
+
+                                <form id="todo-form" class="space-y-5">
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                        <!-- Task Title -->
+                                        <div class="md:col-span-2">
+                                            <label class="block text-xs text-slate-600 font-bold uppercase tracking-wider mb-2">Nama Tugas / Protokol</label>
+                                            <input type="text" id="task-title" required
+                                                class="w-full bg-slate-50 border border-slate-200 focus:border-accent-emerald px-4 py-3 text-slate-900 text-sm placeholder-slate-400 focus:outline-none transition-all duration-300 rounded-xl focus:ring-2 focus:ring-emerald-500/10 shadow-inner"
+                                                placeholder="Contoh: Menyelesaikan desain laporan tahunan...">
+                                        </div>
+
+                                        <!-- Priority Selection -->
+                                        <div>
+                                            <label class="block text-xs text-slate-600 font-bold uppercase tracking-wider mb-2">Prioritas</label>
+                                            <select id="task-priority"
+                                                class="w-full bg-slate-50 border border-slate-200 focus:border-accent-emerald px-3 py-3 text-slate-900 text-sm focus:outline-none transition-all duration-300 rounded-xl shadow-sm">
+                                                <option value="tinggi" class="text-rose-600 bg-white">Tinggi</option>
+                                                <option value="sedang" class="text-accent-amber bg-white" selected>Sedang</option>
+                                                <option value="rendah" class="text-accent-emerald bg-white">Rendah</option>
+                        
